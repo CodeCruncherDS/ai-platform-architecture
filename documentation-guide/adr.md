@@ -28,6 +28,23 @@ Compare feasible options under the same workload, cost horizon, risk tolerance a
 
 Record the benefits, disadvantages, mitigation, operational obligations and trigger for reconsideration. Link affected designs and tests.
 
+## Factors to consider before writing
+
+| Decision | What to establish |
+|---|---|
+| Is the decision consequential? | Prioritize costly reversals, shared interfaces and changes to data ownership. Keep routine implementation notes close to the code. |
+| Is the comparison fair? | Hold volume, reliability, time horizon and staffing constant. Include the current approach and cite measurements for disputed assumptions. |
+| When should the choice change? | State the strongest downside, owner, mitigation and measurable condition for reopening the decision. |
+
+### How the industry changes the document
+
+- **Healthcare** — Compare centralized access and locally cached records using freshness, downtime availability and reconciliation effort.
+- **SaaS** — Compare shared and isolated tenant infrastructure on support cost, fault containment and migration difficulty.
+
+**Evidence to bring to review** — A dated recommendation, alternatives table, decision owner and record of any superseded choice.
+
+[Industry guidance and source notes](industry-practices.md)
+
 ## Why it matters
 
 An ADR prevents future teams from discarding a locally sensible decision because its original constraint is invisible. It also makes it easier to reverse a choice when the evidence changes.

@@ -28,6 +28,23 @@ Map each critical service objective to a design mechanism and verification metho
 
 Describe migration stages, coexistence, recovery, operating ownership and cost assumptions. State what would cause the team to pause or reverse the change.
 
+## Factors to consider before writing
+
+| Decision | What to establish |
+|---|---|
+| Which business capability must survive disruption? | Map the affected users, minimum useful service and maximum tolerable interruption. Ask the business owner to rank conflicting priorities. |
+| Which constraints are binding? | Separate legal, contractual and organizational obligations from preferences. Record who confirmed applicability and who accepts residual risk. |
+| Can the organization operate the design? | Include skills, third-party exit options, support hours and migration overlap. Cost the fallback as well as normal service. |
+
+### How the industry changes the document
+
+- **Banking** — Map a critical operation through outsourced providers and manual reconciliation. Ask whether the bank can still identify outstanding transactions if a provider fails.
+- **Healthcare** — Define which patient information staff must access during downtime and who reconciles changes after restoration.
+
+**Evidence to bring to review** — A signed scope boundary, a critical dependency map and a documented exception owner.
+
+[Industry guidance and source notes](industry-practices.md)
+
 ## Why it matters
 
 An architecture review can reconcile conflicting promises before implementation. A tighter recovery objective may require standby capacity that exceeds the original budget. The SAD makes the reviewer choose which constraint changes.

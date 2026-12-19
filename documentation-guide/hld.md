@@ -28,6 +28,23 @@ Label each connection with direction, data exchanged and timing. Distinguish syn
 
 Show runtime locations, trust boundaries, redundancy and shared dependencies. Walk through a normal request and a dependency outage.
 
+## Factors to consider before writing
+
+| Decision | What to establish |
+|---|---|
+| Where does responsibility change hands? | Label each connection with producer, consumer, protocol, data classification and owner. Show who owns authoritative state. |
+| Which failures are correlated? | Trace shared identity, network and storage dependencies. Two redundant services may rely on the same unavailable dependency. |
+| What happens under load? | Annotate expected peak volume, synchronous waits, queue limits and the path used when a dependency slows down. |
+
+### How the industry changes the document
+
+- **Retail** — Map store, warehouse and carrier events. Identify how delayed shipment events affect stock availability.
+- **Banking** — Show the route from payment initiation through settlement and reconciliation. Highlight shared third-party dependencies.
+
+**Evidence to bring to review** — A labeled diagram and a walkthrough of one failure with the affected teams.
+
+[Industry guidance and source notes](industry-practices.md)
+
 ## Why it matters
 
 A shared dependency can defeat otherwise independent components. Drawing the full path helps teams spot single points of failure, hidden latency and unclear ownership before they become integration defects.

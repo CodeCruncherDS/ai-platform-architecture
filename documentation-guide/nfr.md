@@ -28,6 +28,23 @@ Name the test method, environment, dataset, evidence, frequency and reviewer. Di
 
 Define what happens on breach. Some failures consume an error budget. A prohibited action may require immediate containment regardless of averages.
 
+## Factors to consider before writing
+
+| Decision | What to establish |
+|---|---|
+| Whose experience counts? | Define the eligible population, time window, geographic or user slices, peak concurrency and minimum useful sample size. |
+| Can a metric hide failure? | Specify timeouts, missing observations, retries and exclusions. Report high-percentile latency alongside success rates. |
+| Which limits block release? | Distinguish an objective measured over time from a prohibited event. Record the measurement source, breach response and owner. |
+
+### How the industry changes the document
+
+- **Retail** — Measure checkout completion during a promotion separately from ordinary traffic. Count abandoned requests consistently.
+- **AI services** — Evaluate supported answers, inappropriate refusals and unauthorized disclosure separately. Set thresholds with domain reviewers.
+
+**Evidence to bring to review** — A reproducible query or test specification with a worked numerator, denominator and boundary case.
+
+[Industry guidance and source notes](industry-practices.md)
+
 ## Why it matters
 
 “Fast” is open to interpretation. “At least 95% of eligible requests complete within two seconds under 100 concurrent users over 30 minutes” gives engineering a workload and QA a pass condition. Count timeouts explicitly so slow failures cannot disappear.

@@ -2,6 +2,8 @@
 
 A standalone reference for readers who want to understand the documents used to design, deliver and operate software. No project background is required.
 
+**[Industry practices and writing checklist](industry-practices.md)** — Compare banking, healthcare, retail, manufacturing, SaaS and AI services. Review the published sources behind the examples.
+
 Start with the question you need to answer. Each chapter covers the document's purpose, ownership, contents, significance, a review question and a common mistake.
 
 | Document | Question it answers |

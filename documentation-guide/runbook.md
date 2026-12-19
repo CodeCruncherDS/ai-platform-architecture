@@ -28,6 +28,23 @@ Identify the least disruptive action, authorization requirements, rollback condi
 
 Verify the user-visible outcome and data consistency. State the update cadence, escalation role, evidence to preserve and closure conditions.
 
+## Factors to consider before writing
+
+| Decision | What to establish |
+|---|---|
+| Can the operator recognize the incident? | Include the actual alert wording, impact checks, required access, escalation role and a backup route if normal tools fail. |
+| Which actions are reversible? | Order read-only observations before changes. For each step give the expected result, next branch and condition for stopping. |
+| How will recovery be proved? | Check the user journey and downstream consistency. Assign an update cadence and identify evidence that must be preserved. |
+
+### How the industry changes the document
+
+- **Payments** — A timeout may hide a completed transfer. Check the authoritative receipt and escalate uncertainty before permitting replay.
+- **Manufacturing** — For delayed production events, verify sequence numbers and lot records. Escalate any proposed physical intervention to authorized site staff.
+
+**Evidence to bring to review** — A rehearsal by a new operator with timestamps, observed errors and updated escalation details.
+
+[Industry guidance and source notes](industry-practices.md)
+
 ## Why it matters
 
 During an incident an operator may know only the symptom. A decision table can prevent unsafe retries by asking whether an earlier operation already completed before allowing another attempt.

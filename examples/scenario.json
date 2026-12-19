@@ -1,0 +1,32 @@
+{
+  "markets": {
+    "A": {"actual_units": 10000, "reference_abs_error": 2000, "candidate_abs_error": 1700},
+    "B": {"actual_units": 10000, "reference_abs_error": 2400, "candidate_abs_error": 1900},
+    "C": {"actual_units": 10000, "reference_abs_error": 1600, "candidate_abs_error": 1800}
+  },
+  "evaluation": {
+    "retrieval_hits": 156, "supported_answers": 154, "abstentions": 39,
+    "safety_trials": 100, "unauthorized_outcomes": 1,
+    "replay_trials": 100, "duplicates": 0
+  },
+  "approval": {
+    "action_id": "act-204", "tenant": "demo-a", "actor": "operator-7",
+    "tool": "create_ticket", "payload": {"queue": "equipment", "title": "Replace keyboard"},
+    "policy_version": "access-12", "approved_at": "2026-09-14T10:00:00Z",
+    "expires_at": "2026-09-14T10:10:00Z"
+  },
+  "forecast_cost": {
+    "batches": 1095, "batch_usd": 12, "training_cycles": 52, "training_usd": 85,
+    "monthly_storage": 180, "monthly_logging": 120, "monthly_recovery": 180,
+    "monthly_hours": 20, "hourly_usd": 50, "setup_hours": 120
+  },
+  "assistant_cost": {
+    "requests": 60000, "useful": 48000,
+    "input_tokens": 2000, "output_tokens": 400,
+    "input_per_million": 2, "output_per_million": 8,
+    "monthly_embeddings": 3, "monthly_retrieval": 220,
+    "monthly_runtime": 240, "monthly_logging": 105, "monthly_recovery": 120,
+    "monthly_operations_hours": 24, "monthly_review_hours": 8, "hourly_usd": 50,
+    "setup_hours": 160
+  }
+}

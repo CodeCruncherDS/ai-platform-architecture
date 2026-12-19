@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" role="img" aria-labelledby="title desc" font-family="Inter, Arial, sans-serif">
+<title id="title">Who can submit a ticket?</title><desc id="desc">The model can propose a draft. The only write credential belongs to a separate service. Stop condition    /    An expired approval or an uncertain receipt blocks another submission.</desc>
+<defs><marker id="arr1D4B9B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.7" markerHeight="3.7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1D4B9B"/></marker><marker id="arr006652" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.7" markerHeight="3.7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#006652"/></marker><marker id="arr924400" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.7" markerHeight="3.7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#924400"/></marker><marker id="arr4B3E9B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.7" markerHeight="3.7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4B3E9B"/></marker></defs>
+<rect x="0" y="0" width="1120" height="690" rx="20" fill="#F2F6FB" stroke="none" stroke-width="1"/>
+<text x="33" y="40" font-weight="700" fill="#40577C" font-size="15" letter-spacing="2.1">02   /   ENTERPRISE LLMOPS AND AGENTIC AI</text>
+<text x="32" y="83" font-weight="700" fill="#112643" font-size="32" letter-spacing="-0.6">Who can submit a ticket?</text>
+<text x="33" y="113" font-weight="400" fill="#364D6D" font-size="18" letter-spacing="0">The model can propose a draft. The only write credential belongs to a separate service.</text>
+<text x="33" y="149" font-weight="700" fill="#435A78" font-size="14" letter-spacing="1.3">ANSWER    /    PERMISSION CHECKS BEFORE GENERATION</text>
+<rect x="32" y="161" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="46" y="174" width="33" height="28" rx="6" fill="#DBEAFF" stroke="none" stroke-width="1"/>
+<text x="52" y="194" font-weight="700" fill="#1D4B9B" font-size="15" letter-spacing="0">01</text>
+<text x="88" y="195" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Support specialist</text>
+<text x="48" y="227" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Gateway verifies the session</text>
+<text x="48" y="250" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Derive tenant and actor</text>
+<rect x="404" y="161" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="418" y="174" width="33" height="28" rx="6" fill="#DBEAFF" stroke="none" stroke-width="1"/>
+<text x="424" y="194" font-weight="700" fill="#1D4B9B" font-size="15" letter-spacing="0">02</text>
+<text x="460" y="195" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Scoped retrieval</text>
+<text x="420" y="227" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Filter by current access</text>
+<text x="420" y="250" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Check active source revisions</text>
+<rect x="776" y="161" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="790" y="174" width="33" height="28" rx="6" fill="#DBEAFF" stroke="none" stroke-width="1"/>
+<text x="796" y="194" font-weight="700" fill="#1D4B9B" font-size="15" letter-spacing="0">03</text>
+<text x="832" y="195" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Model gateway</text>
+<text x="792" y="227" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Use permitted evidence only</text>
+<text x="792" y="250" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Return citations or abstain</text>
+<text x="33" y="317" font-weight="700" fill="#435A78" font-size="14" letter-spacing="1.3">OPTIONAL ACTION    /    READ FROM RIGHT TO LEFT</text>
+<rect x="32" y="329" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="46" y="342" width="33" height="28" rx="6" fill="#FFEDC6" stroke="none" stroke-width="1"/>
+<text x="52" y="362" font-weight="700" fill="#924400" font-size="15" letter-spacing="0">06</text>
+<text x="88" y="363" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Authorization gate</text>
+<text x="48" y="395" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Recheck policy and expiry</text>
+<text x="48" y="418" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Claim the exact action once</text>
+<rect x="404" y="329" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="418" y="342" width="33" height="28" rx="6" fill="#FFEDC6" stroke="none" stroke-width="1"/>
+<text x="424" y="362" font-weight="700" fill="#924400" font-size="15" letter-spacing="0">05</text>
+<text x="460" y="363" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Human review</text>
+<text x="420" y="395" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Approve the displayed fields</text>
+<text x="420" y="418" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">An edit requires a new review</text>
+<rect x="776" y="329" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="790" y="342" width="33" height="28" rx="6" fill="#E8E4FF" stroke="none" stroke-width="1"/>
+<text x="796" y="362" font-weight="700" fill="#4B3E9B" font-size="15" letter-spacing="0">04</text>
+<text x="832" y="363" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Bounded workflow</text>
+<text x="792" y="395" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Prepare one allowed draft</text>
+<text x="792" y="418" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">No ticket credential</text>
+<text x="404" y="485" font-weight="700" fill="#435A78" font-size="14" letter-spacing="1.3">DISPATCH    /    ONLY AFTER APPROVAL</text>
+<rect x="32" y="497" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="46" y="510" width="33" height="28" rx="6" fill="#C9F3EC" stroke="none" stroke-width="1"/>
+<text x="52" y="530" font-weight="700" fill="#006652" font-size="15" letter-spacing="0">07</text>
+<text x="88" y="531" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Isolated writer</text>
+<text x="48" y="563" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Persist intent before dispatch</text>
+<text x="48" y="586" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Use the original action ID</text>
+<rect x="404" y="497" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="418" y="510" width="33" height="28" rx="6" fill="#C9F3EC" stroke="none" stroke-width="1"/>
+<text x="424" y="530" font-weight="700" fill="#006652" font-size="15" letter-spacing="0">08</text>
+<text x="460" y="531" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Ticket provider</text>
+<text x="420" y="563" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Deduplicate on the action ID</text>
+<text x="420" y="586" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Store the external receipt</text>
+<rect x="776" y="497" width="312" height="109" rx="11" fill="#FFFFFF" stroke="#C2D0E1" stroke-width="1.4"/>
+<rect x="790" y="510" width="33" height="28" rx="6" fill="#C9F3EC" stroke="none" stroke-width="1"/>
+<text x="796" y="530" font-weight="700" fill="#006652" font-size="15" letter-spacing="0">09</text>
+<text x="832" y="531" font-weight="700" fill="#102D4D" font-size="20" letter-spacing="-0.3">Reconciliation</text>
+<text x="792" y="563" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Confirm a single ticket</text>
+<text x="792" y="586" font-weight="400" fill="#334D69" font-size="17" letter-spacing="0">Hold if the outcome is unknown</text>
+<path d="M344 215H400" stroke="#1D4B9B" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arr1D4B9B)"/>
+<path d="M716 215H772" stroke="#1D4B9B" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arr1D4B9B)"/>
+<path d="M932 270V325" stroke="#4B3E9B" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arr4B3E9B)"/>
+<path d="M776 383H720" stroke="#4B3E9B" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arr4B3E9B)"/>
+<path d="M404 383H348" stroke="#924400" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arr924400)"/>
+<path d="M188 438V493" stroke="#924400" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arr924400)"/>
+<path d="M344 551H400" stroke="#006652" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arr006652)"/>
+<path d="M716 551H772" stroke="#006652" stroke-width="2.8" stroke-linejoin="round" fill="none" marker-end="url(#arr006652)"/>
+<rect x="32" y="632" width="1056" height="39" rx="7" fill="#142E4B" stroke="none" stroke-width="1"/>
+<text x="48" y="658" font-weight="600" fill="#FFFFFF" font-size="17" letter-spacing="0">Stop condition    /    An expired approval or an uncertain receipt blocks another submission.</text>
+</svg>

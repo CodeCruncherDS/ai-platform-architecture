@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-labelledby="title desc">
+<title id="title">Architecture documentation lifecycle</title>
+<desc id="desc">A document marker moves across discover, design, build, verify, operate and change stages.</desc>
+<style>
+.stage{font:600 16px system-ui,sans-serif;fill:#f3f4f6}.sub{font:13px system-ui,sans-serif;fill:#cbd5e1}
+.track{stroke:#64748b;stroke-width:3;stroke-dasharray:7 8}
+.node{fill:#111827;stroke:#38bdf8;stroke-width:3}
+.paper{fill:#facc15;stroke:#111827;stroke-width:2}
+@media(prefers-reduced-motion:reduce){.traveler{display:none}}
+</style>
+<rect width="1000" height="260" rx="20" fill="#0b1220"/>
+<path class="track" d="M100 112H900"/>
+<g text-anchor="middle">
+<circle class="node" cx="100" cy="112" r="13"/><text class="stage" x="100" y="160">Discover</text><text class="sub" x="100" y="183">outcomes</text>
+<circle class="node" cx="260" cy="112" r="13"/><text class="stage" x="260" y="72">Design</text><text class="sub" x="260" y="94">boundaries</text>
+<circle class="node" cx="420" cy="112" r="13"/><text class="stage" x="420" y="160">Build</text><text class="sub" x="420" y="183">contracts</text>
+<circle class="node" cx="580" cy="112" r="13"/><text class="stage" x="580" y="72">Verify</text><text class="sub" x="580" y="94">evidence</text>
+<circle class="node" cx="740" cy="112" r="13"/><text class="stage" x="740" y="160">Operate</text><text class="sub" x="740" y="183">signals</text>
+<circle class="node" cx="900" cy="112" r="13"/><text class="stage" x="900" y="72">Change</text><text class="sub" x="900" y="94">learn / retire</text>
+</g>
+<g class="traveler">
+<rect class="paper" x="-12" y="-15" width="24" height="30" rx="3"/>
+<path d="M-6 -7H6M-6 0H6M-6 7H3" stroke="#111827" stroke-width="2"/>
+<animateMotion dur="12s" repeatCount="indefinite" path="M100 112H900"/>
+</g>
+</svg>

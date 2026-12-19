@@ -1,5 +1,7 @@
 # AI platform architecture
 
+[**Documentation guide**](documentation-guide/README.md) · Learn the purpose, contents and significance of each architecture document independently of the case studies.
+
 **Two enterprise design reviews by [Devesh Singh](https://github.com/CodeCruncherDS)**
 
 How do you keep a regional data outage from disrupting every buyer? How do you let an AI assistant create a support ticket without giving the model permission to act on its own?

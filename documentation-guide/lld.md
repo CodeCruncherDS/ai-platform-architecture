@@ -28,6 +28,23 @@ Set timeouts, retry limits and duplicate handling. Specify how to distinguish a 
 
 Describe migrations, old-client behavior, correlation IDs, redaction, metrics and the tests that prove compatibility.
 
+## Factors to consider before writing
+
+| Decision | What to establish |
+|---|---|
+| What makes two requests the same? | Define operation identity, key scope, retention, replay behavior and what happens when the payload changes. |
+| Where can state become inconsistent? | Identify the last durable write, concurrency rules and how to recover after a lost acknowledgment. |
+| What can change independently? | Specify field defaults, compatibility windows, migration order and expected responses for old clients. |
+
+### How the industry changes the document
+
+- **Payments** — Distinguish a declined payment from an unknown outcome. Document how to retrieve the first result before another attempt.
+- **Retail** — Distinguish a repeated scan from two physical units. Specify unit of measure, lot identifiers and correction events.
+
+**Evidence to bring to review** — A request and response pair, a state transition table and tests for duplicates, timeouts and incompatible versions.
+
+[Industry guidance and source notes](industry-practices.md)
+
 ## Why it matters
 
 A vague instruction such as “retry on timeout” can duplicate an external effect. A precise design states whether to query the original operation, retry under the same identity or escalate uncertainty.

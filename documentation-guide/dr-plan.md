@@ -28,6 +28,23 @@ List dependencies in restore order. Identify usable copies, access prerequisites
 
 Specify integrity checks, user acceptance, criteria for returning to the original environment, decision owners and evidence from timed exercises.
 
+## Factors to consider before writing
+
+| Decision | What to establish |
+|---|---|
+| Which capabilities recover first? | Use a business impact assessment to identify maximum tolerable downtime, dependencies and minimum usable service. Assign recovery objectives by capability. |
+| Which copy can be trusted? | Identify the last consistent restore point, replication lag, integrity checks and a way to prevent two active writers. |
+| Who can resume normal operations? | Specify invocation authority, alternate communications, restore order, user validation and failback criteria. Include detection time in drills. |
+
+### How the industry changes the document
+
+- **Healthcare** — Rehearse downtime access and reconciliation of records entered manually before staff resume ordinary workflows.
+- **Banking** — Reconcile unsettled items with external records before resuming transaction processing. Measure how long reconciliation adds to restoration.
+
+**Evidence to bring to review** — A timed exercise record with measured data gaps, unmet targets, remediation owners and a retest date.
+
+[Industry guidance and source notes](industry-practices.md)
+
 ## Why it matters
 
 A disruption at 10:00 with a last usable recovery point at 09:42 and verified service at 10:35 gives a 35-minute recovery and an 18-minute data gap. A 60-minute RTO passes while a 15-minute RPO fails. The two objectives require separate evidence.

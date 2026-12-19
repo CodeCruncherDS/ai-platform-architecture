@@ -1,5 +1,7 @@
 # Enterprise AI platform architecture
 
+[**Documentation guide**](documentation-guide/README.md) · Learn the purpose, contents and significance of each architecture document independently of the case studies.
+
 **Two design reviews, from the initial brief to the first production incident.**
 
 A retailer has 30,000 store–SKU pairs to forecast before its buyers start work. A support team wants an AI assistant that can open tickets. Both teams need reliable data and repeatable releases. For the retailer, a safe failure keeps unaffected markets running. For the support team, it prevents an uncertain action from being repeated.

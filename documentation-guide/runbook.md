@@ -1,58 +1,116 @@
-# Operational Runbook
+# Production Runbook: Enterprise Reference
 
-[Documentation guide](README.md) · [Lifecycle and supporting documents](lifecycle.md)
+[Guide index](README.md) · [DR plan](dr-plan.md) · [HLD](hld.md) · [NFR](nfr.md)
 
-**What should an operator do when a specific symptom appears?**
+## 1. Purpose and scope
 
-A runbook is an executable procedure for a recurring task or recognizable production symptom. It translates operational knowledge into ordered actions, decision points and safe stopping conditions.
+A runbook gives an authorized operator a safe, repeatable path to understand and respond to a known operational condition. It should reduce diagnosis time and accidental harm by stating prerequisites, checks, decision points, permitted actions, expected results, escalation and recovery validation.
 
-## Ownership and timing
+A runbook is not a dashboard, architecture document, full incident-management policy or collection of unreviewed commands. It is versioned operational procedure tied to a service/component, release, alerts and access model. Keep live endpoints, account IDs, internal contacts and privileged commands in appropriate controlled systems; do not place secrets or sensitive production data in public docs.
 
-A service engineer drafts it with the on-call team before production. Update it after incidents, tooling changes and rehearsals by new operators.
+## 2. Document control and readiness
 
-## What to include
+Each procedure needs stable ID, title, service/component, owner, on-call/support group, severity/alert trigger, last tested date, reviewer, version, environments, permissions, prerequisites, related dashboard/alerts, DR plan, escalation path and change history. State the exact software/configuration or known conditions it covers.
 
-### Entry conditions
+Define roles: incident commander or lead, operator, subject-matter/data owner, security/privacy, business decision owner, communications and vendor liaison. A single person may hold multiple roles in small teams, but high-impact operations may require separation of duties. Provide alternatives for unavailable owners.
 
-Start with the alert name, impact, affected population, severity, required access and the situations in which the procedure must stop.
+Before an action, state required authorization, change/incident record, customer-impact approval, backup/checkpoint and stop condition. Distinguish read-only diagnosis from mutating action. Prefer least privilege, dry-run and reversible steps.
 
-### Diagnosis
+## 3. Safe response structure
 
-List safe checks in order. For each one describe the expected observation, what a different result implies and where the operator should go next.
+Use a consistent flow:
 
-### Containment and remediation
+1. **Recognize:** alert name, symptoms, affected population, time window and known false positives.
+2. **Triage:** confirm current impact, error budget, scope, recent releases, dependency status and data integrity.
+3. **Contain:** limit blast radius; pause unsafe writes or jobs if authorized; preserve evidence.
+4. **Mitigate:** choose the approved branch for the observed cause; document action and result.
+5. **Validate:** confirm recovery at technical and business levels; check for backlog or latent damage.
+6. **Communicate and close:** update status, hand off, remove temporary controls, create follow-up and record timeline.
 
-Identify the least disruptive action, authorization requirements, rollback conditions and when to escalate. Link to approved tooling without embedding secrets.
+At every decision, record observation, timestamp, action, executor role, approval and result in incident system. Stop and escalate if observed conditions differ from assumptions.
 
-### Exit and communication
+## 4. Triage details
 
-Verify the user-visible outcome and data consistency. State the update cadence, escalation role, evidence to preserve and closure conditions.
+Capture alert/run ID, environment/region, service release, correlation ID, start time, affected journey/tenant scope using approved identifiers, recent changes, dependency symptoms, queue age, saturation, error rate, freshness/completeness and customer reports. Compare multiple signals; one metric can be misleading.
 
-## Factors to consider before writing
+Use read-only diagnostic steps first. Check service health, SLO dashboard, dependency status, deployment history, certificate/identity expiry, quota, data quality and logs/traces with access controls. Do not dump sensitive payloads into tickets or chat. Preserve a minimal, approved evidence set with timestamps and access trail.
 
-| Decision | What to establish |
-|---|---|
-| Can the operator recognize the incident? | Include the actual alert wording, impact checks, required access, escalation role and a backup route if normal tools fail. |
-| Which actions are reversible? | Order read-only observations before changes. For each step give the expected result, next branch and condition for stopping. |
-| How will recovery be proved? | Check the user journey and downstream consistency. Assign an update cadence and identify evidence that must be preserved. |
+## 5. Decision and action table
 
-### How the industry changes the document
+| Observation | Safe next step | Stop / escalate when |
+|---|---|---|
+| Elevated errors after a release | Compare release/config, verify scope, use approved rollback path | Migration is incompatible or rollback safety is unknown |
+| Queue age increasing | Check worker capacity, dependency latency, poison/dead-letter rate | Replay could duplicate irreversible effects or violate freshness |
+| Data quality/reconciliation fails | Pause downstream publication if authorized; preserve checkpoint | Source-of-truth or correction authority is unclear |
+| Credential failures | Confirm expiry/rotation status; use approved identity recovery | Suspected compromise or privilege boundary breach |
+| Model/LLM output concern | Apply approved feature disable/fallback and preserve version/evaluation evidence | Potential harm, privacy exposure or unapproved action |
+| Region/provider outage | Follow DR/provider procedure and record activation authority | Recovery exceeds objective or integrity is uncertain |
 
-- **Payments** — A timeout may hide a completed transfer. Check the authoritative receipt and escalate uncertainty before permitting replay.
-- **Manufacturing** — For delayed production events, verify sequence numbers and lot records. Escalate any proposed physical intervention to authorized site staff.
+This is an example layout, not universal action authorization. Service owners must fill in actual thresholds, approval and exact procedure.
 
-**Evidence to bring to review** — A rehearsal by a new operator with timestamps, observed errors and updated escalation details.
+## 6. Action instructions
 
-[Industry guidance and source notes](industry-practices.md)
+For every mutating step include: purpose; authorized role; prerequisite state; exact controlled command/UI procedure; expected output; timeout; impact; verification; rollback or forward-repair; and stop condition. Use placeholders only when they cannot be confused with real credentials. Prefer link to maintained scripts with code review rather than copy-pasted destructive commands.
 
-## Why it matters
+If an action can delete, overwrite, replay, reprocess, change access, shift traffic, charge money, message a customer or alter a clinical/financial record, explain idempotency and approval explicitly. Require a checkpoint or peer review where risk policy calls for it. Never use an untested command from an old incident as a production procedure.
 
-During an incident an operator may know only the symptom. A decision table can prevent unsafe retries by asking whether an earlier operation already completed before allowing another attempt.
+## 7. Common operational branches
 
-## Review question
+### Queue backlog
 
-Can someone outside the development team follow it during a rehearsal, recognize an unexpected state and safely stop?
+Confirm producer volume, worker health, dependency throughput, oldest message age and duplicate/dead-letter rate. Estimate drain time using observed processing capacity. Scale only within quota and downstream-safe limits. Do not replay dead letters in bulk until poison cause and idempotency are understood. Validate result counts and business freshness after recovery.
 
-## Common mistake
+### Data quality or pipeline failure
 
-A list of commands without expected results leaves the operator guessing. Include observable checks and escalation criteria. Link to the DR plan when ordinary remediation is insufficient.
+Identify source partition/checkpoint, schema version, data arrival/freshness and failed quality rule. Prevent bad output from becoming authoritative if procedure allows. Preserve raw input and lineage. Decide whether to retry, quarantine, correct upstream or backfill with data-owner approval. Reconcile downstream records and avoid silent overwrite.
+
+### Model or retrieval degradation
+
+Confirm model/prompt/index version, feature freshness, evaluation/safety signal, provider status and affected task. Use approved fallback or disable path where available. Route unsafe or high-impact decisions to human review. Do not promote an unvalidated model to silence an alert. Record affected outputs for policy-approved review/correction.
+
+### Identity or security incident
+
+Treat unusual privilege use, secret exposure or cross-tenant access as potential security incident. Stop unsafe access through approved process, preserve audit evidence and involve security incident commander. Avoid rotating credentials in a way that blocks recovery without coordinating dependent services. Follow the dedicated incident-response plan.
+
+## 8. Escalation, communication and closure
+
+Define severity and escalation thresholds locally. State when to page SRE, data owner, security, product/business owner, supplier, privacy/legal or executive incident command. Include response expectations, alternate path, update cadence, status channel and approval authority. External and regulatory communications belong to authorized roles.
+
+Closure requires: service restored to approved state; business outcomes and data integrity checked; queue/backlog reconciled; temporary access/flags removed or owned; monitoring stable for stated period; stakeholders updated; timeline and decisions recorded; and follow-ups assigned. Link a post-incident review when impact or policy requires.
+
+## 9. Testing and maintenance
+
+Exercise runbooks in staging or tabletop with realistic role and access constraints. Verify alerts link to the right procedure, command output matches expected steps, permissions still work, dependencies are current, rollback is safe, and operators can execute within the target. Record date, version, participants, findings, owners, due dates and retest.
+
+Review after incidents, architecture/dependency changes, alert changes, staff/team transfer, recovery exercise and at risk-based intervals. Remove stale instructions. Maintain version and change history. A runbook with no tested date is a known uncertainty and should be treated as such.
+
+## 10. Reusable runbook template
+
+- **ID/title/service/version/status/owner/reviewer**
+- **Trigger and severity:** alert, symptom, threshold, affected population
+- **Impact and scope:** business journey, data/system boundary, start time
+- **Roles and permissions:** executor, approver, escalation, alternate
+- **Prerequisites:** dashboards, access, approvals, safe checkpoint
+- **Read-only triage:** ordered checks and expected observations
+- **Decision branches:** condition, action, stop criteria
+- **Mutating procedures:** exact approved steps and impact
+- **Validation:** technical, data and business completion criteria
+- **Rollback/forward repair:** decision authority and validation
+- **Communication:** audience, cadence, approved messenger
+- **Closure:** stability window, reconciliation, cleanup, evidence
+- **Test history and follow-up**
+
+## Domain prompts
+
+- **Financial:** transaction hold/release authority, ledger reconciliation, maker-checker, audit and customer communication.
+- **Healthcare:** clinical escalation, downtime records, patient safety, correction/provenance and restart approval.
+- **Retail:** store/warehouse impact, stock and order reconciliation, peak trading and partner recovery.
+- **AI/data:** model/data version, drift or freshness, safe disable/fallback, human review and affected-output handling.
+
+Validate procedures with the actual operational and domain owners.
+
+## Further reading
+
+- [Google SRE Workbook](https://sre.google/workbook/table-of-contents/)
+- [Google Cloud Architecture Framework: operational excellence](https://cloud.google.com/architecture/framework/operational-excellence)
+- [NIST SP 800-61 Computer Security Incident Handling Guide](https://csrc.nist.gov/pubs/sp/800/61/r3/final)

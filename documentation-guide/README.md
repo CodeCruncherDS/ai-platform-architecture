@@ -1,38 +1,53 @@
-# Software architecture documentation guide
+# Architecture Documentation Guide
 
-A standalone reference for readers who want to understand the documents used to design, deliver and operate software. No project background is required.
+This repository is an independent, technology-neutral reference for planning, designing, delivering and operating enterprise software, data and AI systems. It explains what each architecture artifact is for, who contributes, what decisions and evidence belong in it, how documents relate, and what reviewers should challenge.
 
-**[Industry practices and writing checklist](industry-practices.md)** — Compare banking, healthcare, retail, manufacturing, SaaS and AI services. Review the published sources behind the examples.
+## Guide chapters
 
-Start with the question you need to answer. Each chapter covers the document's purpose, ownership, contents, significance, a review question and a common mistake.
-
-| Document | Question it answers |
-|---|---|
-| [Solution Architecture Document (SAD)](sad.md) | Should we commit to this design? |
-| [High-Level Design (HLD)](hld.md) | How do the major parts work together? |
-| [Low-Level Design (LLD)](lld.md) | What exactly must the implementation do? |
-| [Architecture Decision Record (ADR)](adr.md) | Why was one option selected? |
-| [Non-functional Requirements (NFRs)](nfr.md) | How well must the service perform, and under what conditions? |
-| [Total Cost of Ownership (TCO)](tco.md) | What will the solution cost across its useful life? |
-| [Disaster Recovery Plan (DR Plan)](dr-plan.md) | How can service be restored after a major disruption? |
-| [Operational Runbook](runbook.md) | What should an operator do when a specific symptom appears? |
-| [Requirements Traceability Matrix (RTM)](rtm.md) | How do we know every approved requirement was delivered and verified? |
-
-[Read the lifecycle guide](lifecycle.md) for supporting documents from discovery through retirement.
-
-## SAD, HLD, LLD and ADR compared
-
-Consider one generic requirement about restoring service after an outage. Each design document explains a different aspect of it.
-
-| Document | Level of detail | What the reader should learn |
+| Artifact | Main question answered | Guide |
 |---|---|---|
-| SAD | Whole solution | Which capabilities must recover first, what the organization can spend and which risks it accepts |
-| HLD | Components and interactions | Which dependencies must be available and how traffic reaches the standby environment |
-| LLD | Precise implementation | Which state transitions prevent concurrent writers and how a failed transfer is detected |
-| ADR | One decision | Why a particular standby strategy was selected, which alternatives were considered and when to reconsider |
+| SAD — Solution Architecture Document | What outcome and end-to-end solution are proposed, and why? | [SAD](sad.md) |
+| HLD — High-Level Design | What major components, boundaries, flows and deployment zones make up the solution? | [HLD](hld.md) |
+| LLD — Low-Level Design | What exact component behavior and contracts must implementation follow? | [LLD](lld.md) |
+| ADR — Architecture Decision Record | What durable choice was made, among which alternatives, and with what consequences? | [ADR](adr.md) |
+| NFR — Non-functional Requirements | How will measurable quality, security, reliability and operational needs be verified? | [NFR](nfr.md) |
+| TCO — Total Cost of Ownership | What is the full lifecycle cost under explicit workload and staffing assumptions? | [TCO](tco.md) |
+| DR Plan — Disaster Recovery Plan | How will critical services be restored and validated after disruption? | [DR plan](dr-plan.md) |
+| Runbook | How will operators diagnose and safely act on a known condition? | [Runbook](runbook.md) |
+| RTM — Requirements Traceability Matrix | How can each approved requirement be traced to implementation and evidence? | [RTM](rtm.md) |
 
-The NFR sets the measurable recovery target. The TCO estimates the cost of maintaining it. The DR plan coordinates recovery, the runbook guides an operator through a specific action, and the RTM links the requirement to the drill result.
+## How to use this reference
 
-## How to maintain the set
+Start with [the lifecycle guide](lifecycle.md) to understand how artifacts evolve. Read the individual chapters as references; do not assume every project needs a separate large file for every artifact. Right-size the format while preserving decision ownership, evidence, review and version control. Tailor for risk, business criticality, data sensitivity, change rate, supplier boundaries and applicable organizational controls.
 
-Document names and boundaries vary by organization. A small team can combine related sections. Separate them when reviewers, access needs or update schedules differ. Give each maintained document an owner, status, revision, last review date and a trigger for the next review. Link to the authoritative definition of a requirement instead of copying thresholds into multiple places.
+The guides use **shall** only when describing a requirement to define within a project, not as a claim that a law or standard universally requires a specific artifact. Validate legal, regulatory and contractual applicability with qualified owners. Sector prompts are review questions, not compliance advice.
+
+Examples and diagrams are illustrative. Replace sample values, owners and flows with approved project facts. Never place credentials, personal data, customer secrets or production identifiers in public documentation.
+
+## Artifact relationships
+
+```mermaid
+flowchart TD
+  R["Business needs and constraints"] --> S["SAD: recommended solution"]
+  S --> H["HLD: boundaries and flows"]
+  H --> L["LLD: implementable behavior"]
+  S --> A["ADR: durable decisions"]
+  S --> N["NFR: measurable quality"]
+  S --> C["TCO: lifecycle cost"]
+  H --> D["DR: restore and validate"]
+  L --> O["Runbook: operate safely"]
+  R --> T["RTM: trace to evidence"]
+  H --> T
+  L --> T
+  N --> T
+```
+
+An artifact set is useful only when links and IDs stay current. A material change to a requirement may affect the design, ADR, NFR target, cost estimate, recovery steps, test evidence and operating instructions.
+
+## Industry reference points
+
+The guidance is synthesized from public architecture, reliability, financial management, traceability and contingency-planning references. Examples include the [Azure Well-Architected Framework](https://learn.microsoft.com/azure/well-architected/), [Google Cloud Architecture Framework](https://cloud.google.com/architecture/framework), [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html), [Google SRE guidance on SLOs](https://sre.google/sre-book/service-level-objectives/), and the [FinOps Foundation framework](https://www.finops.org/framework/). These sources provide principles and practices; they do not make one template suitable for every organization.
+
+## Contribution and tailoring
+
+Keep chapters technology-neutral unless an example explicitly identifies a platform. Cite primary sources for evolving platform, standards or regulatory claims. Use stable links and distinguish recommendations from facts. Prefer concise diagrams with a stated scope and a prose explanation. Capture feedback as an issue or pull request with the artifact, audience and proposed correction.

@@ -1,66 +1,96 @@
-# Requirements Traceability Matrix (RTM)
+# Requirements Traceability Matrix (RTM): Enterprise Reference
 
-[Documentation guide](README.md) · [Lifecycle and supporting documents](lifecycle.md)
+[Guide index](README.md) · [SAD](sad.md) · [NFR](nfr.md) · [LLD](lld.md)
 
-**How do we know every approved requirement was delivered and verified?**
+## 1. Purpose and value
 
-The RTM maps requirements to design, implementation, verification and release evidence. It supports forward tracing from a requirement to proof and reverse tracing from a changed component to affected promises.
+An RTM connects approved needs to design, implementation, verification and release evidence. It helps answer: Did the solution address every approved requirement? Can each important design and test be justified by a need? Which items are unverified, changed, waived or outside scope? It supports impact analysis, quality reviews, audit readiness and controlled delivery.
 
-## Ownership and timing
+The matrix is not a substitute for well-written requirements, test management, code review, risk register or sign-off. It is a navigable index across those systems. Store detailed test results in their authoritative system and link stable evidence identifiers; avoid copying evidence that will go stale.
 
-A business analyst or QA lead starts the matrix during requirements discovery. Engineers, testers and release owners maintain it through delivery and subsequent changes.
+## 2. What a traceable requirement looks like
 
-## What to include
+A requirement should be atomic, uniquely identified, approved, testable and owned. It states a necessary outcome or constraint, not a preferred implementation unless the technology is itself a constraint. Include source/stakeholder, rationale, priority, acceptance criteria, applicability, release, version and change history.
 
-### Identity and source
+Split statements joined by “and” when they have different owners or verification. Define domain terms, units, boundaries, populations and conditions. Distinguish requirement from assumption, constraint, risk, design choice, test case and acceptance criterion. Give exclusions a rationale and approval.
 
-Assign a stable requirement ID, source, priority, owner, acceptance condition and approved revision. Retain superseded entries so historical releases remain auditable.
+## 3. Trace relationships and direction
 
-### Design and implementation
+Trace forward: business goal → stakeholder need → requirement → architecture element/control → implementation/configuration → verification evidence → release/operational measure. Trace backward: every major component, test, control and operational signal should support an approved need, risk or explicit platform obligation.
 
-Link each requirement to relevant design sections, decisions, components, work items and implementation revisions. One requirement can span several components.
+Represent many-to-many links explicitly. One requirement can need several components and tests. One control can support several requirements. Record relationship type such as satisfies, implements, verifies, mitigates, depends on, conflicts with or supersedes. Identify orphan requirements and orphan implementation/evidence.
 
-### Verification
+## 4. Suggested fields
 
-Record test IDs, expected behavior, execution environment, actual outcome, evidence location and build tested. Include failure cases and non-functional requirements.
-
-### Disposition
-
-Show pending, passed, failed, blocked or waived status. A waiver needs a named approver, reason, expiry and follow-up. Keep it distinct from a passing result.
-
-## Factors to consider before writing
-
-| Decision | What to establish |
+| Field | Meaning |
 |---|---|
-| What is the unit of verification? | Split compound requirements into independently testable obligations. Preserve IDs and revision history when requirements change. |
-| Can evidence be traced in both directions? | Link each obligation to design, implementation, test and evidence. Start from a changed component and identify affected requirements in reverse. |
-| What counts as accepted? | Separate planned coverage, executed results, unresolved defects and approved exceptions. Record environment, release ID, waiver expiry and accountable reviewer. |
+| Requirement ID/version | Stable key and approved revision |
+| Statement and rationale | Atomic outcome and why it matters |
+| Source/owner/approver | Origin, accountable owner and authority |
+| Type/category/priority | Functional, quality, security, data, legal, operational etc. |
+| Applicability/scope | Product, journey, dataset, region and release |
+| Acceptance criteria | Observable pass/fail boundary and conditions |
+| Design links | SAD/HLD component, LLD operation, ADR, control |
+| Implementation links | Repo, package, config, infrastructure or model artifact |
+| Verification links | Test ID, method, environment, version and result |
+| Operational evidence | SLI/dashboard/alert/runbook or audit record |
+| Status | Proposed, approved, implemented, verified, waived, deferred, rejected |
+| Risk/exception | Owner, authority, compensating control and expiry |
+| Change impact | Affected rows, decision/date and re-verification |
 
-### How the industry changes the document
+Keep information needed to filter and audit. Avoid making every column mandatory for low-risk requirements, but do not discard ownership, approval, scope or evidence.
 
-- **Healthcare** — Trace an identified workflow hazard to its control, failure test and acceptance by the appropriate domain reviewer.
-- **Retail and manufacturing** — Trace lot-history requirements to receiving, transformation and shipment tests. Separate software test evidence from the physical event records themselves.
+## 5. Coverage and status rules
 
-**Evidence to bring to review** — An export showing missing links, stale test results, unresolved exceptions and the exact release being assessed.
+Define statuses and transition authority. “Implemented” means code/config exists; “Verified” means accepted evidence meets criteria for a specified release; “Waived” means authorized risk acceptance with scope, owner, reason, controls and expiry. “Not applicable” needs rationale and approver. Deferred requirements remain visible and cannot be silently counted as complete.
 
-[Industry guidance and source notes](industry-practices.md)
+Useful indicators include:
+- Approved requirements with at least one design link
+- High-risk requirements with passing verification evidence
+- Requirements verified for the release candidate
+- Open, failed, overdue and waived requirements by owner/priority
+- Components/tests without traceable rationale
+- Evidence older than the implementation version
+- Requirements with changed acceptance criteria but no impact review
 
-## Why it matters
+A percentage alone can hide severity: show critical/high items separately and define denominator, excluded states and release scope. Do not treat waived or not applicable rows as verified.
 
-A requirement may have a linked test that nobody has executed. Separating coverage from execution and acceptance stops teams from treating a complete spreadsheet as release approval. Reverse tracing also narrows regression testing after a change.
+## 6. Change and configuration management
 
-## Review question
+When a requirement changes, identify affected architecture choices, interfaces, code, data, controls, NFRs, tests, runbooks, cost and recovery. Assign review and re-test, maintain old/new version mapping, and preserve approval history. For a release, snapshot the RTM against exact code, configuration, model/data artifact, environment and test-evidence IDs.
 
-Select a requirement at random. Can the reviewer reach evidence for the exact release, then trace the tested component back to every requirement it affects?
+For iterative delivery, update trace links incrementally at story/PR/test close rather than waiting until release. Automate links from issue tracker, repository, CI, test management and observability where possible, while retaining human review of meaning and evidence validity.
 
-## Common mistake
+## 7. Example rows (illustrative)
 
-Counting test links as successful verification inflates readiness. Track coverage, execution and pass rates separately.
-
-## Illustrative matrix entry
-
-| Requirement | Design | Verification | Evidence | Status |
+| ID | Requirement | Design / implementation | Verification / evidence | Status |
 |---|---|---|---|---|
-| NFR-01 · Restore within 60 minutes | DR-01 §3 | TEST-08 · Timed restoration | Awaiting signed drill report | Pending |
+| REQ-SEC-014 | A user authorized for tenant A cannot read tenant B records | HLD identity boundary; LLD authorization policy; API middleware | Negative integration test + audit review for release R | Verified |
+| REQ-DATA-022 | Approved source corrections propagate to derived outputs within the agreed freshness window | Data flow, checkpoint/reconciliation component | Correction propagation test + freshness dashboard | Implemented; verification pending |
+| REQ-REC-006 | Critical service restoration meets approved RTO/RPO and passes business reconciliation | DR dependency sequence; backup and promotion design | Timed restore exercise and owner sign-off | Waived until date X with risk approval |
+| REQ-AI-031 | External actions require per-tool authorization and an approved human gate above defined impact | LLD tool policy and approval workflow | Adversarial tests, audit evidence and human workflow UAT | Approved |
 
-If the recovery method changes, use the design reference to locate every dependent requirement and repeat its relevant verification.
+Rows are examples only. Replace IDs, wording, links, status and evidence for the actual project.
+
+## 8. Governance and tooling
+
+Name the requirements owner, matrix custodian, release authority and evidence owners. Define repository/system of record, ID scheme, permissions, approval workflow, baseline method and retention. A spreadsheet may work for a small bounded initiative; larger portfolios often use requirements, issue, test and source systems with stable linking. Choose tools based on ownership, access controls, history, reporting and integration rather than fashionable tooling.
+
+Protect sensitive evidence links and data. Public repositories should use sanitized examples and synthetic IDs. Validate links automatically where possible and review critical trace paths before a release.
+
+## 9. Review checklist
+
+Confirm every approved need is uniquely identified, atomic, owned, scoped, testable and versioned; each critical item links to design and implementation; each verification points to exact release evidence; changes trigger impact analysis; waivers are authorized and time-bounded; orphan tests/components are understood; and dashboards distinguish failures, gaps, exceptions and applicability.
+
+## Sector prompts
+
+- **Financial:** map control objective, critical operation, risk owner, test evidence, exception expiry and audit record.
+- **Healthcare:** trace safety/privacy needs to workflow, clinical validation, downtime procedure, correction and user evidence.
+- **Retail/supply chain:** trace product/lot/location events to source, transformation, partner exchange, reconciliation and customer outcome.
+- **AI/ML:** trace data rights, lineage, model/prompt version, evaluation cohort, safety control, human gate, monitoring and rollback.
+
+## Further reading
+
+- [GS1 Traceability Standard](https://www.gs1.org/standards/traceability)
+- [NIST Risk Management Framework](https://csrc.nist.gov/projects/risk-management)
+- [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/)
